@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordPress Developer & Local SEO Expert | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom CSS Variables */
+:root {
+    --primary: #4F46E5;
+    --secondary: #06B6D4;
+    --accent: #22C55E;
+    --background: #0F172A;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-color: #F8FAFC;
+    --text-muted: #94A3B8;
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-color);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Reusable Glassmorphism Styling */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 var(--glass-shadow);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    border-color: rgba(6, 182, 212, 0.4);
+    transform: translateY(-4px);
+}
+
+/* Section Common Titles */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    font-weight: 700;
+}
+
+.section-title span {
+    color: var(--secondary);
+}
+
+/* Buttons Styling */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #4338CA;
+    box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--text-muted);
+}
+
+.btn-outline:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    color: #0F172A;
+    font-weight: 600;
+    border: none;
+}
+
+.btn-accent:hover {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+    transform: scale(1.02);
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+}
+
+.w-100 { width: 100%; }
+
+/* Navbar Styling */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: var(--transition);
+    padding: 20px 0;
+}
+
+.navbar.scrolled {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 12px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.logo span { color: var(--secondary); }
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    padding: 4px 0;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--secondary);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--secondary);
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 180px 0 100px 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-content .subtitle {
+    color: var(--secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.hero-content .title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content .description {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.hero-img-container {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-blob {
+    width: 280px;
+    height: 280px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 50px rgba(6, 182, 212, 0.3);
+}
+
+.hero-blob i {
+    font-size: 6rem;
+    color: #fff;
+}
+
+/* About Me Section */
+.about-section { padding: 100px 0; }
+.about-card {
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+}
+
+/* Services Section */
+.services-section { padding: 100px 0; }
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.service-card {
+    padding: 32px;
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--secondary);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+
+.service-card ul {
+    list-style: none;
+}
+
+.service-card ul li {
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.service-card ul li i {
+    color: var(--accent);
+    font-size: 0.85rem;
+}
+
+/* Skills Section */
+.skills-section { padding: 100px 0; }
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    justify-content: center;
+}
+
+.skill-card i { font-size: 1.5rem; }
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-accent { color: var(--accent); }
+
+/* Projects Section */
+.projects-section { padding: 100px 0; }
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-img-placeholder {
+    height: 200px;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(6, 182, 212, 0.1));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.project-img-placeholder i {
+    font-size: 3.5rem;
+    color: var(--secondary);
+    opacity: 0.6;
+}
+
+.project-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.project-tech span {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.project-links {
+    display: flex;
+    gap: 12px;
+}
+
+/* CTA Section */
+.cta-section { padding: 80px 0; text-align: center;}
+.cta-box {
+    padding: 50px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cta-box h2 { font-size: 2.2rem; margin-bottom: 12px;}
+.cta-box p { color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; }
+
+/* Contact Section */
+.contact-section { padding: 100px 0; }
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+}
+
+.info-card i {
+    font-size: 1.8rem;
+    color: var(--secondary);
+}
+
+.info-card h4 { font-size: 1.1rem; margin-bottom: 4px; }
+.info-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+.whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #25D366;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.whatsapp-btn:hover {
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+    transform: translateY(-2px);
+}
+
+.contact-form-container { padding: 32px; }
+.form-group { margin-bottom: 20px; }
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1srem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--secondary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Footer Section */
+footer {
+    border-top: 1px solid var(--glass-border);
+    padding: 40px 0;
+    background: #0B111E;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.copyright { color: var(--text-muted); font-size: 0.9rem; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; transition: var(--transition); font-size: 0.95rem;}
+.footer-links a:hover { color: var(--secondary); }
+.social-icons { display: flex; gap: 16px; }
+.social-icons a {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-icons a:hover { color: var(--secondary); }
+
+/* Scroll to top button */
+#scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+#scrollTopBtn:hover {
+    background-color: var(--secondary);
+    transform: translateY(-3px);
+}
+
+/* Responsive Breakdown (Mobile First Base with Desktop Media Media queries) */
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+    }
+    .hero-buttons { justify-content: center; }
+    .hero-img-container { order: -1; }
+    .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .section-title { font-size: 2rem; }
+    .hero-content .title { font-size: 2.5rem; }
+    .hamburger { display: block; }
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 30px;
+        gap: 20px;
+        text-align: center;
+        border-bottom: 1px solid var(--glass-border);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: var(--transition);
+    }
+    .nav-links.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Portfolio<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <button class="hamburger" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="subtitle">Local SEO & Google Business Profile (GBP) Expert</span>
+                <h1 class="title">WordPress Website Developer & Designer</h1>
+                <p class="description">
+                    I help businesses grow online with professional WordPress websites, modern designs, local SEO strategies, and optimized Google Business Profiles. My goal is to create fast, responsive, and conversion-focused websites that improve online visibility and attract more customers.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-img-container">
+                <div class="hero-blob">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About <span>Me</span></h2>
+            <div class="glass-card about-card">
+                <p>
+                    I'm a passionate WordPress developer and digital marketing specialist with expertise in website design, local SEO, and Google Business Profile optimization. I build responsive, user-friendly websites and help local businesses improve their search rankings, online presence, and customer engagement.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title">My <span>Services</span></h2>
+            <div class="services-grid">
+                <div class="glass-card service-card">
+                    <div class="service-icon"><i class="fab fa-wordpress"></i></div>
+                    <h3>WordPress Website Development</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Custom WordPress Websites</li>
+                        <li><i class="fas fa-check"></i> Landing Pages</li>
+                        <li><i class="fas fa-check"></i> Business Websites</li>
+                        <li><i class="fas fa-check"></i> E-commerce Stores</li>
+                    </ul>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Website Design</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Modern UI/UX Design</li>
+                        <li><i class="fas fa-check"></i> Responsive Design</li>
+                        <li><i class="fas fa-check"></i> Speed Optimization</li>
+                        <li><i class="fas fa-check"></i> Website Redesign</li>
+                    </ul>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon"><i class="fas fa-magnifying-glass-location"></i></div>
+                    <h3>Local SEO</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Local Keyword Research</li>
+                        <li><i class="fas fa-check"></i> On-Page SEO</li>
+                        <li><i class="fas fa-check"></i> Local Citation Building</li>
+                        <li><i class="fas fa-check"></i> SEO Audits</li>
+                    </ul>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon"><i class="fab fa-google"></i></div>
+                    <h3>Google Business Profile (GBP)</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> GBP Setup & Optimization</li>
+                        <li><i class="fas fa-check"></i> Profile Management</li>
+                        <li><i class="fas fa-check"></i> Review Strategy</li>
+                        <li><i class="fas fa-check"></i> Local Ranking Improvements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Skills & <span>Expertise</span></h2>
+            <div class="skills-grid">
+                <div class="glass-card skill-card"><i class="fab fa-wordpress text-primary"></i> <span>WordPress</span></div>
+                <div class="glass-card skill-card"><i class="fas fa-cubes text-secondary"></i> <span>Elementor</span></div>
+                <div class="glass-card skill-card"><i class="fas fa-shopping-cart text-accent"></i> <span>WooCommerce</span></div>
+                <div class="glass-card skill-card"><i class="fab fa-html5" style="color: #E34F26;"></i> <span>HTML</span></div>
+                <div class="glass-card skill-card"><i class="fab fa-css3-alt" style="color: #1572B6;"></i> <span>CSS</span></div>
+                <div class="glass-card skill-card"><i class="fab fa-js" style="color: #F7DF1E;"></i> <span>JavaScript</span></div>
+                <div class="glass-card skill-card"><i class="fas fa-map-location-dot text-secondary"></i> <span>Local SEO</span></div>
+                <div class="glass-card skill-card"><i class="fab fa-google text-accent"></i> <span>Google Business Profile (GBP)</span></div>
+                <div class="glass-card skill-card"><i class="fas fa-chart-line text-primary"></i> <span>Technical SEO</span></div>
+                <div class="glass-card skill-card"><i class="fas fa-gauge-high text-secondary"></i> <span>Website Optimization</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <div class="projects-grid">
+                <div class="glass-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>E-Commerce Fashion Hub</h3>
+                        <p>Fully tailored WooCommerce store featured with dynamic filters, smooth checkout flows, and high performance tuning.</p>
+                        <div class="project-tech"><span>WordPress</span><span>WooCommerce</span><span>CSS</span></div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Local Law Firm Website</h3>
+                        <p>Corporate legal firm build structured for highly converting local leads, optimized around speed and structural semantics.</p>
+                        <div class="project-tech"><span>WordPress</span><span>Elementor</span><span>Local SEO</span></div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Roofing Business GBP Blitz</h3>
+                        <p>A full localized optimization loop scaling a regional contractor to the Google Maps 3-Pack within 90 days.</p>
+                        <div class="project-tech"><span>GBP</span><span>Local Citations</span><span>SEO Audit</span></div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Restaurant Bistro Engine</h3>
+                        <p>Custom landing ecosystem featuring real-time menu management engines and direct reservation APIs.</p>
+                        <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Medical Practice Portal</h3>
+                        <p>Secure medical information and appointment system featuring fully responsive HIPAA-compliant interfaces.</p>
+                        <div class="project-tech"><span>WordPress</span><span>Elementor</span><span>Technical SEO</span></div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fas fa-screwdriver-wrench"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>SaaS Performance Optimizations</h3>
+                        <p>Complete overhaul targeting Core Web Vitals to elevate low ranking infrastructure up to pristine 99+ metrics.</p>
+                        <div class="project-tech"><span>Optimization</span><span>JS</span><span>Technical SEO</span></div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-primary">Live Demo</a>
+                            <a href="#" class="btn btn-sm btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container glass-card cta-box">
+            <h2>Ready to grow your business online?</h2>
+            <p>Let's build a professional website and improve your local search visibility.</p>
+            <a href="#contact" class="btn btn-accent">Get Free Consultation</a>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="glass-card info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Me</h4>
+                            <p>hello@yourdomain.com</p>
+                        </div>
+                    </div>
+                    <div class="glass-card info-card">
+                        <i class="fab fa-linkedin-in"></i>
+                        <div>
+                            <h4>LinkedIn</h4>
+                            <p>linkedin.com/in/username</p>
+                        </div>
+                    </div>
+                    <div class="glass-card info-card">
+                        <i class="fab fa-github"></i>
+                        <div>
+                            <h4>GitHub</h4>
+                            <p>github.com/username</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                <div class="glass-card contact-form-container">
+                    <form id="portfolio-form" action="#" method="POST">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" required placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" required placeholder="Your Email">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="5" required placeholder="Your Message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p class="copyright">&copy; 2026 Developer Portfolio. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="pro.js"></script>
+</body>
+</html>
